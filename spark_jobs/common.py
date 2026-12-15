@@ -50,4 +50,5 @@ def assert_no_duplicate_keys(df: DataFrame, key_cols: Sequence[str]) -> None:
     """Fail loudly if duplicate keys exist in the output DataFrame."""
     dup_count = df.groupBy(*key_cols).count().filter(F.col("count") > 1).count()
     if dup_count > 0:
-        raise ValueError(f"Duplicate key check failed on ({', '.join(key_cols)}): {dup_count} key(s)")
+        keys = ", ".join(key_cols)
+        raise ValueError(f"Duplicate key check failed on ({keys}): {dup_count} key(s)")

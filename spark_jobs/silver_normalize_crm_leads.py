@@ -1,4 +1,4 @@
-"""Silver layer normalization: flatten nested structs, standardize codes, deduplicate, and check DQ."""
+"""Silver layer normalization: flatten nested structs, standardize codes, and check DQ."""
 
 from __future__ import annotations
 
