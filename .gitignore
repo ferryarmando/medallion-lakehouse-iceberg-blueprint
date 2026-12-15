@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+spark-warehouse/
+metastore_db/
+derby.log
+local_lakehouse/
+.env
+.DS_Store
