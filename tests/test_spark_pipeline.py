@@ -65,7 +65,7 @@ def test_medallion_pipeline_is_idempotent_and_preserves_partitions(spark, tmp_pa
 
 def test_silver_fails_loudly_on_target_length_overflow(spark, tmp_path):
     events = generate_crm_events("2026-10-20", count=5, seed=99)
-    events[0]["application"]["branch_code"] = "BRANCH_CODE_EXCEEDING_15_CHARS"
+    events[1]["application"]["branch_code"] = "BRANCH_CODE_EXCEEDING_15_CHARS"
 
     bad_input = Path(tmp_path) / "bad.ndjson"
     bad_input.write_text("\n".join(json.dumps(e) for e in events) + "\n", encoding="utf-8")
